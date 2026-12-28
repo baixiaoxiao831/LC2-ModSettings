@@ -1,0 +1,26 @@
+# Build output and user files
+bin/
+obj/
+artifacts/
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.log
+*.cfg
+*.lc2r
+*.bak
+*.zip
+*.dll
+*.pdb
+*.exe
+*.tmp
+.env
+.env.*
+.DS_Store
+Thumbs.db
+# Local game and loader
+BepInEx/
+LostCastle2_Data/
+dotnet/

@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <Version>0.1.11</Version>
+    <LangVersion>13.0</LangVersion>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <NoStdLib>true</NoStdLib>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+    <RestoreSources>$(MSBuildProjectDirectory)</RestoreSources>
+    <NuGetAudit>false</NuGetAudit>
+    <GameDir Condition="'$(GameDir)' == ''">$(LC2_GAME_DIR)</GameDir>
+    <Core>$(GameDir)/BepInEx/core</Core>
+    <Interop>$(GameDir)/BepInEx/interop</Interop>
+    <Runtime>$(GameDir)/dotnet</Runtime>
+  </PropertyGroup>
+  <Target Name="CheckGameFiles" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(Core)/BepInEx.Core.dll') Or !Exists('$(Runtime)/System.Private.CoreLib.dll')"
+           Text="Set LC2_GAME_DIR to a Lost Castle 2 installation with BepInEx 6 IL2CPP." />
+    <Error Condition="!Exists('$(Interop)/LC2.Core.dll')" Text="Generate the BepInEx interop assemblies first. See README.md." />
+  </Target>
+  <ItemGroup>
+    <Compile Include="src/**/*.cs" />
+    <EmbeddedResource Include="assets/**/*.png" LogicalName="%(Filename)%(Extension)" />
+    <Reference Include="$(Runtime)/System.*.dll;$(Runtime)/mscorlib.dll;$(Runtime)/netstandard.dll;$(Runtime)/Microsoft.CSharp.dll"
+               Exclude="$(Runtime)/*Native.dll" Private="false" />
+    <Reference Include="$(Core)/0Harmony.dll;$(Core)/BepInEx*.dll;$(Core)/Il2CppInterop*.dll;$(Core)/SemanticVersioning.dll" Private="false" />
+    <Reference Include="$(Interop)/LC2.Core.dll;$(Interop)/UnityEngine.*.dll;$(Interop)/Unity.TextMeshPro.dll;$(Interop)/Il2Cppmscorlib.dll;$(Interop)/Unity.Netcode.Runtime.dll;$(Interop)/ACTk.Runtime.dll;$(Interop)/Hunter.*.dll;$(Interop)/Unity.InputSystem.dll" Private="false" />
+  </ItemGroup>
+</Project>
