@@ -1,8 +1,10 @@
-# LC2 ModSettings 0.1.11
+# LC2 ModSettings 0.1.12
 
-[English](#english)
+[English](#english) · [更新日志](CHANGELOG.md#简体中文) · [Changelog](CHANGELOG.md#english)
 
 ## 简体中文
+
+配合 DPS 0.1.44 或更新版本，在「DPS 统计 → DPS 计时方式」切换全局 DPS 与战斗 DPS。战斗 DPS 只计算实际打出伤害的秒数。回放入口和记录选项已集中到「战斗回顾」。
 
 在游戏设置中打开「模组设置」，用鼠标或手柄调整已加载模组的选项。独立版内置 [DPS](https://github.com/baixiaoxiao831/LC2-DPS) 和 [LootLens](https://github.com/baixiaoxiao831/LC2-LootLens) 的设置页，支持简体中文和英文。只需安装你使用的模组。
 
@@ -30,6 +32,8 @@ pwsh -NoProfile -File ./build.ps1 -GameDir $env:LC2_GAME_DIR -Test
 本项目为非官方模组，采用 [MIT 许可](LICENSE)。游戏、加载器及其生成的程序集均由本机提供，仓库不包含这些文件。
 
 ## English
+
+With DPS 0.1.44 or later, select **DPS Meter → DPS timing** to switch between Global DPS and Active DPS. Active DPS counts only seconds with damage. The **Run history** tab contains the history viewer and recording controls.
 
 Open **Mod Settings** in the game's settings menu to configure loaded plugins with a mouse or controller. This standalone edition includes Simplified Chinese and English pages for [DPS](https://github.com/baixiaoxiao831/LC2-DPS) and [LootLens](https://github.com/baixiaoxiao831/LC2-LootLens). Install only the plugins you use.
 

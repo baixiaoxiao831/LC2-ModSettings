@@ -1,4 +1,4 @@
-# LC2 ModSettings 0.1.11 · API v1
+# LC2 ModSettings 0.1.12 · API v1
 
 ## 给模组作者
 

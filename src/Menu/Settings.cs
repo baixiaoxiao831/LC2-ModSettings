@@ -13,7 +13,7 @@ using UnityEngine.InputSystem;
 using Obj=UnityEngine.Object;
 namespace ModSettings;
 
-[BepInPlugin("lc2.local.modsettings","LC2 Mod Settings","0.1.11")]
+[BepInPlugin("lc2.local.modsettings","LC2 Mod Settings","0.1.12")]
 [BepInProcess("LostCastle2.exe")]
 public sealed class Plugin:BasePlugin {
     static readonly Harmony patches=new("lc2.local.modsettings");
@@ -460,7 +460,7 @@ public sealed class Plugin:BasePlugin {
                         ratio=o.Control.Ratio();
                     }catch{r.value.text=L("不可用","Unavailable");}
                 }else{
-                    r.value.text=v==null?L("不可用","Unavailable"):o.Flag?((bool)v?L("开启","On"):L("关闭","Off")):o.Format((float)v);
+                    r.value.text=v==null?L("不可用","Unavailable"):o.Flag?o.ToggleText((bool)v,english):o.Format((float)v);
                     if(v is float f)ratio=Math.Clamp((f-o.Min)/(o.Max-o.Min),0,1);
                 }
                 r.minus.gameObject.SetActive(!o.Flag);r.plus.gameObject.SetActive(!o.Flag);

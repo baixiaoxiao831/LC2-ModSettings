@@ -12,15 +12,20 @@ if((Read-LocalizedTabs $true $false $false)[0].Name -cne 'Mod Settings'){throw '
 if((Read-LocalizedTabs $false $false $false)[0].Name -cne '模组设置'){throw 'Missing Chinese fallback'}
 $en=Read-LocalizedTabs $true
 $zh=Read-LocalizedTabs $false
-if($en.Count -ne 6 -or $zh.Count -ne 6 -or $en[5].Name -cne 'LootLens' -or $zh[5].Name -cne '宝藏分析'){throw 'Builtin pages'}
-foreach($page in $en[5],$zh[5]){
+if($en.Count -ne 7 -or $zh.Count -ne 7 -or $en[6].Name -cne 'LootLens' -or $zh[6].Name -cne '宝藏分析'){throw 'Builtin pages'}
+$timing=$zh[0].Rows[1]
+if(!$timing.Flag -or $timing.Section -cne 'HUD' -or $timing.Key -cne 'CombatDps' -or
+ $timing.ToggleText($false,$false) -cne '全局 DPS' -or $timing.ToggleText($true,$false) -cne '战斗 DPS' -or
+ $timing.ToggleText($false,$true) -cne 'Global DPS' -or $timing.ToggleText($true,$true) -cne 'Active DPS' -or
+ $zh[0].Rows[0].ToggleText($true,$false) -cne '开启' -or !$zh[2].Rows[0].IsAction){throw 'Timing and history controls'}
+foreach($page in $en[6],$zh[6]){
     if(($page.Rows.Key -join ',') -cne 'Enabled,Cooldown,ShowFormula,Averages,Potion,Scale'){throw 'LootLens row order'}
     $formula=$page.Rows[2]
     if($formula.Section -cne 'Display' -or !$formula.Flag -or $formula.IsAction -or $formula.Swatch){throw 'Formula must be a boolean setting'}
 }
-if($en[5].Rows[2].Title -cne 'Show damage formula' -or $zh[5].Rows[2].Title -cne '显示顶部公式'){throw 'Formula translations'}
+if($en[6].Rows[2].Title -cne 'Show damage formula' -or $zh[6].Rows[2].Title -cne '显示顶部公式'){throw 'Formula translations'}
 $n=0
-foreach($i in 0..5){
+foreach($i in 0..6){
     $e=$en[$i];$z=$zh[$i]
     if($e.Rows.Count -gt 7){throw 'Menu exceeds available rows'}
     if($e.Name -match '[一-龥]' -or $e.Info -match '[一-龥]' -or $e.Id -cne $z.Id -or $e.Rows.Count -ne $z.Rows.Count){throw $e.Name}
@@ -48,4 +53,4 @@ foreach($english in $true,$false){
     $on.Value=$false
     if($display.Invoke($control,@($english)) -cne $(if($english){'Off'}else{'关闭'})){throw 'Disabled'}
 }
-"PASS $n bilingual settings on 6 pages, identical bindings, localized empty page and toggles, external text unchanged"
+"PASS $n bilingual settings on 7 pages, identical bindings, localized empty page and toggles, external text unchanged"

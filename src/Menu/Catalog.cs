@@ -4,6 +4,9 @@ internal record Option(string Section,string Key,string Title,string Hint,float 
     internal EntryControl Control { get; init; }
     public bool Swatch=>Control==null && (Key=="MarkerColor"||Key=="OutlineColor");
     public bool Flag=>Control?.Toggle??(Step==0&&!Swatch);
+    public string ToggleText(bool value,bool english)=>Key=="CombatDps"&&Section=="HUD"&&Control==null
+        ? (english?(value?"Active DPS":"Global DPS"):(value?"战斗 DPS":"全局 DPS"))
+        : (english?(value?"On":"Off"):(value?"开启":"关闭"));
     public bool IsAction=>Control==null && (Key=="Position"||Key=="Replay");
     public float Change(float value,int direction)=>Math.Clamp(MathF.Round(value+direction*Step,2),Min,Max);
     public string Format(float value)=>Unit=="%" ? $"{value*100:0}%" : value.ToString("0.##")+Unit;
@@ -24,18 +27,20 @@ internal static class Catalog {
         return new Group[]{
             new(L("DPS 统计","DPS Meter"),"dps",L("F8 显示面板    F5 切换统计范围    F4 切换角色","F8 shows or hides the meter. F5 changes the time span. F4 switches players."),
                 new("HUD","Visible",L("显示 DPS 面板","Show DPS meter"),L("立即生效。F8 同步切换，不影响暴击特效、状态条和回放记录。","F8 toggles the meter. Crit effects, status bars and recording remain independent.")),
+                new("HUD","CombatDps",L("DPS 计时方式","DPS timing"),L("全局按每房首击到末击计时。战斗只计有伤害的秒数，个人与全队分别计时。","Global uses first to last hit per room. Active counts seconds with damage per player and team.")),
                 new("HUD","StartInWholeRun",L("启动时统计整局","Start with the full run"),L("关闭时默认统计当前房间。游戏中按 F5 切换。","Turn this off to start with the current room. Press F5 to switch during a run.")),
                 new("HUD","Scale",L("面板大小","Meter scale"),L("实际尺寸受屏幕可用空间限制。","The meter adjusts to the available screen space."),.65f,1.5f,.05f,"%"),
                 new("HUD","Right",L("距右侧","Right margin"),L("数值越大，面板越靠左。按 1080p 计算。","Increase to move the meter left. Values are relative to 1080p."),0,6500,10," px"),
                 new("HUD","Top",L("距顶部","Top margin"),L("数值越大，面板越靠下。按 1080p 计算。","Increase to move the meter down. Values are relative to 1080p."),0,2000,10," px"),
-                new("HUD","Position",L("拖动定位","Move and resize"),L("拖动面板或用手柄左摇杆定位，右下角可调整大小。","Drag the meter or move it with the left stick. Drag the lower right corner to resize.")),
-                new("History","Replay",L("整局战斗回顾","Run history"),L("查看最近 20 局曲线和宝藏时间。结算时可按 F11 打开。","View charts and treasure pickup times for the last 20 runs. Press F11 on the results screen."))),
-            new(L("面板与回放","Meter & History"),"dps",L("各列只影响显示。关闭记录后仍可查看已保存的回放。","Column settings affect only the display. You can still view saved runs with recording off."),
+                new("HUD","Position",L("拖动定位","Move and resize"),L("拖动面板或用手柄左摇杆定位，右下角可调整大小。","Drag the meter or move it with the left stick. Drag the lower right corner to resize."))),
+            new(L("面板显示","Meter display"),"dps",L("各列只影响显示，隐藏后仍会统计。","Hidden columns still collect data."),
                 new("HUD","Sources",L("伤害来源明细","Damage sources"),L("显示选中成员的伤害来源与占比。","Show damage sources and their share of the selected player's total damage.")),
                 new("HUD","CritRate",L("暴击率","Critical hit rate"),L("显示个人或整局暴击率。","Show the critical hit rate for a player or the entire run.")),
                 new("HUD","IceColumn",L("冰冻累计占比","Freeze buildup share"),L("仅隐藏面板中的冰冻列，保留后台统计。","Hide the freeze column without stopping data collection.")),
                 new("HUD","Footer",L("底部快捷键提示","Shortcut hints"),L("隐藏提示后快捷键仍然有效。","Shortcuts still work when the hints are hidden.")),
-                new("HUD","Grip",L("右下角缩放手柄","Resize handle"),L("定位模式中仍可缩放。","You can still resize the meter in positioning mode.")),
+                new("HUD","Grip",L("右下角缩放手柄","Resize handle"),L("定位模式中仍可缩放。","You can still resize the meter in positioning mode."))),
+            new(L("战斗回顾","Run history"),"dps",L("关闭记录后仍可查看已保存的回放。","You can still view saved runs with recording off."),
+                new("History","Replay",L("整局战斗回顾","Run history"),L("查看最近 20 局曲线和宝藏时间。结算时可按 F11 打开。","View charts and treasure pickup times for the last 20 runs. Press F11 on the results screen.")),
                 new("History","Record",L("记录整局回放","Record run history"),L("关闭后停止采集新数据，已记录的部分保留。建议在开局前调整。","Turn off to stop recording new data. Existing data is kept. Best changed before a run.")),
                 new("History","Treasures",L("宝藏获取标记","Mark treasure pickups"),L("仅影响后续采集的宝藏时间。","Affects only pickups recorded after this change."))),
             new(L("暴击特效","Crit Effects"),"dps",L("仅本机   /   选择暴击样式","Choose a critical hit style for this device."),

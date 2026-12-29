@@ -21,7 +21,7 @@ function Read-ModPages([bool]$dps=$false,[bool]$lens=$false){
  $items=$snapshot.Invoke($null,$params)
  return ,$items
 }
-if((Read-ModPages $true $true).Count -ne 6 -or (Read-ModPages $false $true).Count -ne 1 -or (Read-ModPages $true $false).Count -ne 5){throw 'built-in pages'}
+if((Read-ModPages $true $true).Count -ne 7 -or (Read-ModPages $false $true).Count -ne 1 -or (Read-ModPages $true $false).Count -ne 6){throw 'built-in pages'}
 if((Read-ModPages)[0].Rows.Count -ne 0){throw 'empty page'}
 if(!$bridge::RegisterPage($id,'base','Demo','Info',$on,$scale)){throw $api::LastError}
 if((Read-ModPages)[0].Rows[0].IsAction){throw 'reserved DPS key'}
@@ -57,7 +57,7 @@ $entries=[BepInEx.Configuration.ConfigEntryBase[]]@(foreach($n in 1..73){$file.B
 if(!$bridge::RegisterPage($id,'bulk','Numbers','Info',$entries)){throw $api::LastError}
 $entries[0]=$null
 $items=Read-ModPages $true $true
-if($items.Count -ne 19 -or $items[8].Rows.Count -ne 7 -or $items[8].Rows[0].Title -ne 'N1' -or $items[-1].Rows.Count -ne 3 -or $items[-1].Rows[-1].Key -ne 'N73'){throw 'page split'}
+if($items.Count -ne 20 -or $items[9].Rows.Count -ne 7 -or $items[9].Rows[0].Title -ne 'N1' -or $items[-1].Rows.Count -ne 3 -or $items[-1].Rows[-1].Key -ne 'N73'){throw 'page split'}
 $nav=$hostDll.GetType('ModSettings.PageNav',$true)
 foreach($length in 1,6,9,10,18,19,108){
  foreach($j in 0..($length-1)){
@@ -67,7 +67,7 @@ foreach($length in 1,6,9,10,18,19,108){
   if($nav::Wrap($nav::Wrap($j-1,$length)+1,$length) -ne $j){throw 'keyboard wrap'}
  }
 }
-if(!$bridge::UnregisterPage($id,'base') -or $nav::Find((Read-ModPages $true $true),$items[-1],0) -ne 17){throw 'selection preservation'}
+if(!$bridge::UnregisterPage($id,'base') -or $nav::Find((Read-ModPages $true $true),$items[-1],0) -ne 18){throw 'selection preservation'}
 if(!$bridge::UnregisterPage($id,'bulk') -or $bridge::UnregisterPage($id,'bulk') -or (Read-ModPages)[0].Name -ne 'Other'){throw 'unregister'}
 if(!$bridge::UnregisterPage('different.owner','base') -or (Read-ModPages)[0].Rows.Length -ne 0){throw 'last page'}
-'PASS actual SDK + host DLL, optional dependency, 6 built-ins, rejection isolation, save/load/events/defaults, 73 entries, 19 pages, navigation, removal'
+'PASS actual SDK + host DLL, optional dependency, 7 built-ins, rejection isolation, save/load/events/defaults, 73 entries, 20 pages, navigation, removal'
